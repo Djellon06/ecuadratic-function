@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+body > h1 {
+  color: #ffffff;
+  margin-bottom: 20px;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+.emrat {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  text-align: right;
+  color: #ffffff;
+}
+
+.emrat h1 {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.container {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+label {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 16px;
+  width: 25px;
+  text-align: right;
+}
+
+input {
+  flex: 1;
+  height: 42px;
+  text-align: center;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 2px solid #dcdcdc;
+  transition: 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2c5364;
+  box-shadow: 0 0 10px rgba(44, 83, 100, 0.3);
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 35px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #203a43, #2c5364);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+p {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #203a43;
+}
+
+#errori {
+  color: #e74c3c;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  body > h1 {
+    font-size: 24px;
+  }
+
+  .container {
+    padding: 25px 20px;
+  }
+
+  .input-group {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  label {
+    width: auto;
+    text-align: center;
+  }
+
+  input {
+    width: 70%;
+    margin-bottom: 10px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .emrat {
+    position: static;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+}
+
+
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ekuacioni Kuadratik</title>
+  </head>
+  <body>
+   <body>
+    <h1>Ekuacioni Kuadratik</h1>
+    <div class="emrat">
+
+    <h1>Djellon Nexhipi</h1>
+    <h1>Prof:Murat Morina</h1>
+    </div>
+  <div class="container">
+   <div class="input-group">
+  <label for="anumber">A:</label>
+  <input type="number" id="anumber" />
+</div>
+
+<div class="input-group">
+  <label for="bnumber">B:</label>
+  <input type="number" id="bnumber" />
+</div>
+
+<div class="input-group">
+  <label for="cnumber">C:</label>
+  <input type="number" id="cnumber" />
+</div>
+
+    <p id="ekuacioni"></p>
+    <p id="x1"></p>
+    <p id="x2"></p>
+    <p id="errori"></p>
+
+    <button onclick="submit()">Submit</button>
+  </div>
+</body>
+
+    <script>
+        let a=document.getElementById('anumber')
+        let b=document.getElementById('bnumber')
+        let c=document.getElementById('cnumber')
+        let x1 = document.getElementById('x1')
+        let x2 = document.getElementById('x2')
+        let shejab
+        let shejac
+         let errori = document.getElementById('errori')
+         let ekuacioni = document.getElementById('ekuacioni')
+      
+
+        function quadratic(){
+            if(a.value==0){
+                errori.textContent=`Nese A=0 ather funksioni behet linear `
+                return
+
+            }
+            if(b.value >=0){
+                shejab= '+'
+            }
+            else{
+                shejab=''
+            }
+
+
+             if(c.value >=0){
+                shejac= '+'
+            }
+            else{
+                shejac=''
+            }
+
+
+           let brenda = (b.value*b.value)-(4*a.value*c.value)
+           if(brenda <0){
+            errori.textContent=`Ne kete rast kemi tbejm me numra kompleks`;
+            return
+           }
+           let rrenja= Math.sqrt(brenda)
+           let siper=-b.value+rrenja
+           let siperm=-b.value-rrenja
+           let posht=(2*a.value)
+           let totali = siper/posht
+           let totalim = siperm/posht
+            ekuacioni.innerHTML=`
+      <strong>
+        ${a.value}x²${shejab}${b.value}x${shejac}${c.value} = 0
+      </strong>
+    `;
+           x1.textContent=`X1=${totali}`
+           x2.textContent=`X2=${totalim}`
+           
+        }
+        function submit(){
+           quadratic()
+        }
+    </script>
+  </body>
+</html>
